@@ -1,6 +1,6 @@
-# llmock
+# llmstub
 
-A zero-dependency Go (`net/http` stdlib) mock backend that replies to requests using the latest request/response schemas for **OpenAI**, **Claude (Anthropic)**, and **Gemini (Google)**.
+A zero-dependency Go (`net/http` stdlib) stub backend that replies to requests using the latest request/response schemas for **OpenAI**, **Claude (Anthropic)**, and **Gemini (Google)**.
 
 Each endpoint returns a JSON string inside the provider's native response content field containing two randomly selected fields:
 
@@ -19,10 +19,10 @@ Each endpoint returns a JSON string inside the provider's native response conten
 ## Running
 
 ```bash
-go run ./cmd/llmock -addr :8080
+go run ./cmd/llmstub -addr :8080
 ```
 
-You can also configure the listen address via the `LLMOCK_ADDR` environment variable.
+You can also configure the listen address via the `LLMSTUB_ADDR` environment variable.
 
 ## Example Requests
 

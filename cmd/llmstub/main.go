@@ -11,11 +11,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Pragmatic-Academy/llmock/internal/mock"
+	"github.com/Pragmatic-Academy/llmstub/internal/stub"
 )
 
 func main() {
-	defaultAddr := os.Getenv("LLMOCK_ADDR")
+	defaultAddr := os.Getenv("LLMSTUB_ADDR")
 	if defaultAddr == "" {
 		defaultAddr = ":8080"
 	}
@@ -24,7 +24,7 @@ func main() {
 	flag.Parse()
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	srv := mock.NewServer(logger)
+	srv := stub.NewServer(logger)
 
 	httpServer := &http.Server{
 		Addr:              *addr,
@@ -39,7 +39,7 @@ func main() {
 	defer stop()
 
 	go func() {
-		logger.Info("llmock server starting", "addr", *addr)
+		logger.Info("llmstub server starting", "addr", *addr)
 		if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			logger.Error("server error", "err", err)
 			os.Exit(1)
@@ -47,7 +47,7 @@ func main() {
 	}()
 
 	<-ctx.Done()
-	logger.Info("shutting down llmock server")
+	logger.Info("shutting down llmstub server")
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()

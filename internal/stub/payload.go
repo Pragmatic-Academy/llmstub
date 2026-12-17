@@ -1,11 +1,11 @@
-package mock
+package stub
 
 import (
 	"encoding/json"
 	"math/rand/v2"
 )
 
-// Categories is the fixed set of 5 static categories used in mock responses.
+// Categories is the fixed set of 5 static categories used in stub responses.
 var Categories = [5]string{
 	"billing",
 	"technical",
@@ -14,7 +14,7 @@ var Categories = [5]string{
 	"general",
 }
 
-// Texts is the fixed set of 5 static texts used in mock responses.
+// Texts is the fixed set of 5 static texts used in stub responses.
 var Texts = [5]string{
 	"Your request has been processed and routed to the appropriate queue.",
 	"We reviewed the provided details and confirmed everything is operating normally.",

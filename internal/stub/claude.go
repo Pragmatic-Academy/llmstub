@@ -1,4 +1,4 @@
-package mock
+package stub
 
 import (
 	"encoding/json"
@@ -115,7 +115,7 @@ func (s *Server) handleClaude(w http.ResponseWriter, r *http.Request) {
 
 	content, err := s.gen.NextJSON()
 	if err != nil {
-		writeClaudeError(w, http.StatusInternalServerError, "api_error", "failed to generate mock payload")
+		writeClaudeError(w, http.StatusInternalServerError, "api_error", "failed to generate stub payload")
 		return
 	}
 

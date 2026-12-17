@@ -1,4 +1,4 @@
-package mock
+package stub
 
 import (
 	"encoding/json"
@@ -128,7 +128,7 @@ func (s *Server) handleOpenAI(w http.ResponseWriter, r *http.Request) {
 
 	content, err := s.gen.NextJSON()
 	if err != nil {
-		writeOpenAIError(w, http.StatusInternalServerError, "failed to generate mock payload", "server_error")
+		writeOpenAIError(w, http.StatusInternalServerError, "failed to generate stub payload", "server_error")
 		return
 	}
 
@@ -160,7 +160,7 @@ func (s *Server) handleOpenAI(w http.ResponseWriter, r *http.Request) {
 			TotalTokens:      56,
 		},
 		ServiceTier:       tier,
-		SystemFingerprint: "fp_llmock_01",
+		SystemFingerprint: "fp_llmstub_01",
 	}
 
 	writeJSON(w, http.StatusOK, resp)

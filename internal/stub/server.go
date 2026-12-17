@@ -1,4 +1,4 @@
-package mock
+package stub
 
 import (
 	"crypto/rand"
@@ -12,7 +12,7 @@ import (
 
 const maxRequestBodyBytes = 1 << 20 // 1 MiB
 
-// Server implements the stdlib net/http mock backend for OpenAI, Claude, and Gemini.
+// Server implements the stdlib net/http stub backend for OpenAI, Claude, and Gemini.
 type Server struct {
 	gen    *Generator
 	logger *slog.Logger

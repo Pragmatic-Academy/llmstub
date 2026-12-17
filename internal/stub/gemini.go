@@ -1,4 +1,4 @@
-package mock
+package stub
 
 import (
 	"encoding/json"
@@ -110,7 +110,7 @@ func (s *Server) handleGemini(w http.ResponseWriter, r *http.Request) {
 
 	content, err := s.gen.NextJSON()
 	if err != nil {
-		writeGeminiError(w, http.StatusInternalServerError, "INTERNAL", "failed to generate mock payload")
+		writeGeminiError(w, http.StatusInternalServerError, "INTERNAL", "failed to generate stub payload")
 		return
 	}
 

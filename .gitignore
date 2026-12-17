@@ -1,5 +1,5 @@
 # Binaries
-/llmock
+/llmstub
 *.exe
 *.test
 *.out
